@@ -4,7 +4,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 OUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "today.png")
-URL = "https://lich-am-duong-julia.pages.dev/wallpaper.html"
+URL = "https://lich-am-duong-julia.pages.dev/wallpaper.html?hobbies=music,book,badminton,swim,piano,guitar,sing"
 
 def main():
     with sync_playwright() as p:
