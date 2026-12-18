@@ -13,7 +13,7 @@ def wallpaper():
     qs = urlencode(request.args)
     target = f"{BASE_URL}?{qs}" if qs else BASE_URL
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
         page = browser.new_page(viewport={"width": 1280, "height": 2600})
         page.goto(target, wait_until="networkidle")
         page.wait_for_timeout(1200)
